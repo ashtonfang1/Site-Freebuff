@@ -17,9 +17,9 @@
 <meta name="twitter:image" content="https://desk-shrine-q1ngy6.freebuff.site/assets/og-wall.jpg">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/zodiak-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/zodiak-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/author-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/newsreader-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/newsreader-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/shop.css">
@@ -54,22 +54,22 @@
         <img src="assets/cards/03-bell.jpg" alt="" style="--x:0;--r:-2;--z:3">
       </div>
       <h2 class="deal__name">One card</h2>
-      <p class="deal__copy">Any card from the wall, picked after checkout.</p>
-      <p class="deal__price"><span>$14</span> <i>each</i></p>
+      <p class="deal__copy">Any card from the wall.</p>
+      <p class="deal__price"><span data-price-out>$14</span> <i data-note-out>each</i></p>
       <div class="deal__buy">
         <div class="stepper">
           <button class="stepper__btn" type="button" data-step="-1" aria-label="One fewer card">−</button>
-          <output class="stepper__n" data-qty>1</output>
+          <output class="stepper__n" data-qty aria-live="polite">1</output>
           <button class="stepper__btn" type="button" data-step="1" aria-label="One more card">+</button>
         </div>
         <button class="deal__btn" type="button" data-buy>Buy <span data-total>$14</span></button>
       </div>
     </article>
 
-    <article class="deal deal--pick" data-deal="trio" data-price="3600" data-unit="trio" data-unit-plural="trios">
+    <article class="deal" data-deal="trio" data-price="3600" data-unit="trio" data-unit-plural="trios">
       <div class="deal__head">
         <span class="deal__no">02</span>
-        <span class="deal__tag">Best value</span>
+        <span class="deal__tag">Trio</span>
       </div>
       <div class="deal__art" aria-hidden="true">
         <img src="assets/cards/13-kiln-saint.jpg" alt="" style="--x:-44;--r:-7;--z:1">
@@ -77,22 +77,22 @@
         <img src="assets/cards/24-pearl.jpg" alt="" style="--x:44;--r:7;--z:2">
       </div>
       <h2 class="deal__name">Three cards</h2>
-      <p class="deal__copy">Any three, one set or a spread across all of them.</p>
-      <p class="deal__price"><span>$36</span> <i>$12 a card</i></p>
+      <p class="deal__copy">Any three, one set or a spread.</p>
+      <p class="deal__price"><span data-price-out>$36</span> <i data-note-out>$12 a card</i></p>
       <div class="deal__buy">
         <div class="stepper">
           <button class="stepper__btn" type="button" data-step="-1" aria-label="One fewer trio">−</button>
-          <output class="stepper__n" data-qty>1</output>
+          <output class="stepper__n" data-qty aria-live="polite">1</output>
           <button class="stepper__btn" type="button" data-step="1" aria-label="One more trio">+</button>
         </div>
         <button class="deal__btn" type="button" data-buy>Buy <span data-total>$36</span></button>
       </div>
     </article>
 
-    <article class="deal" data-deal="shrine" data-price="21600" data-unit="shrine" data-unit-plural="shrines">
+    <article class="deal deal--pick" data-deal="shrine" data-price="21600" data-unit="set" data-unit-plural="sets">
       <div class="deal__head">
         <span class="deal__no">03</span>
-        <span class="deal__tag">All 24</span>
+        <span class="deal__tag">Best value</span>
       </div>
       <div class="deal__art" aria-hidden="true">
         <img src="assets/cards/01-sera.jpg" alt="" style="--x:-88;--r:-12;--z:1">
@@ -102,13 +102,13 @@
         <img src="assets/cards/24-pearl.jpg" alt="" style="--x:88;--r:12;--z:2">
       </div>
       <h2 class="deal__name">The whole shrine</h2>
-      <p class="deal__copy">Every card in the deck, wrapped, with nothing missing.</p>
-      <p class="deal__price"><span>$216</span> <i>$9 a card</i></p>
+      <p class="deal__copy">Every card in the deck, wrapped.</p>
+      <p class="deal__price"><span data-price-out>$216</span> <i data-note-out>$9 a card</i></p>
       <div class="deal__buy">
         <div class="stepper">
-          <button class="stepper__btn" type="button" data-step="-1" aria-label="One fewer shrine">−</button>
-          <output class="stepper__n" data-qty>1</output>
-          <button class="stepper__btn" type="button" data-step="1" aria-label="One more shrine">+</button>
+          <button class="stepper__btn" type="button" data-step="-1" aria-label="One fewer set">−</button>
+          <output class="stepper__n" data-qty aria-live="polite">1</output>
+          <button class="stepper__btn" type="button" data-step="1" aria-label="One more set">+</button>
         </div>
         <button class="deal__btn" type="button" data-buy>Buy <span data-total>$216</span></button>
       </div>
@@ -120,11 +120,15 @@
 
   <div class="shop__note">
     <p>Every order is a one-time payment through Stripe Checkout. No account, no subscription, nothing recurring. Set the quantity here or in the basket — up to 99 of anything.</p>
-    <p class="shop__fine">Prices in USD. Cards ship together; you'll get an email after checkout to confirm the cards and the address.</p>
+    <p class="shop__fine">Prices in USD. Printed cards ship together.</p>
   </div>
 
   <p class="shop__back"><a href="index.html">← Back to the wall</a></p>
 </main>
+
+<noscript>
+  <div class="noscript">The shop opens Stripe Checkout with a little JavaScript. Turn it on and reload.</div>
+</noscript>
 
 <footer class="foot foot--slim">
   <div class="shell foot__line">

@@ -26,8 +26,9 @@ no dependencies, no accounts, no tracking of its own.
   each with a quantity stepper. The order is always a single Stripe Checkout
   payment, never a subscription, and the quantity can be changed again in the
   basket.
-- **The type.** Zodiak (display), Author (UI) and Fragment Mono (labels),
-  self-hosted in `public/assets/fonts/` under the SIL Open Font License.
+- **The type.** Newsreader (display), Familjen Grotesk (UI) and Fragment Mono
+  (labels), self-hosted in `public/assets/fonts/` under the SIL Open Font
+  License.
 
 ## Run it
 
@@ -49,8 +50,10 @@ servers will answer `/api/checkout` with a 404.
 `POST /api/checkout` in `worker.js`, which validates the deal, clamps the
 quantity to 1–99 and creates a Stripe Checkout Session in `mode=payment`.
 
-Prices live in the `DEALS` map at the top of `worker.js` (in cents). The page's
-`data-price` attributes only preview them; the Worker is what Stripe charges.
+Prices live in the `DEALS` map at the top of `worker.js` (in cents). The page
+writes its totals from `GET /api/deals`, so what the shop shows and what
+Stripe charges come from the same map; the `data-price` attributes in the
+markup are only the fallback for a browser that cannot reach the Worker.
 
 To take money, add the Stripe secret key to the hosting environment:
 

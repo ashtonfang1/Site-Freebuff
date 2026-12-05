@@ -3,23 +3,20 @@
 /* =====================================================================
    DESK SHRINE — js/shop.js
    The quantity steppers, and the one call to the Worker that opens a
-   Stripe Checkout session. Prices on the page are only a preview: the
-   Worker owns the real numbers.
+   Stripe Checkout session. The numbers printed in the HTML are a
+   fallback: the Worker's deal list is fetched on load and wins, so the
+   page can never advertise a price Stripe would not charge.
    ===================================================================== */
 
 (() => {
   const MAX_QTY = 99;
+
   const money = (cents) => {
     const whole = Math.round(cents) / 100;
-    const text = Number.isInteger(whole)
-      ? whole.toLocaleString("en-US")
-      : whole.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    return `$${text}`;
+    return `$${whole.toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
   };
 
-  const deals = Array.from(document.querySelectorAll("[data-deal]"));
   const status = document.querySelector("[data-status]");
-
   const say = (text, state) => {
     if (!status) return;
     status.textContent = text;
@@ -29,59 +26,55 @@
 
   // Stripe sends the buyer back here with ?order=paid or ?order=cancelled.
   const returned = new URLSearchParams(window.location.search).get("order");
-  if (returned === "paid") {
-    say("Paid — thank you. Check your email for the receipt; I'll follow up for the cards and the address.");
-  } else if (returned === "cancelled") {
-    say("Checkout cancelled. Nothing was charged.", "error");
-  }
+  if (returned === "paid") say("Paid — thank you. The order is in.");
+  else if (returned === "cancelled") say("Checkout cancelled. Nothing was charged.", "error");
 
-  deals.forEach((deal) => {
-    const price = Number(deal.dataset.price) || 0;
-    const unit = deal.dataset.unit || "item";
-    const plural = deal.dataset.unitPlural || `${unit}s`;
+  const views = Array.from(document.querySelectorAll("[data-deal]")).map((el) => {
+    const unit = el.dataset.unit || "item";
+    const plural = el.dataset.unitPlural || `${unit}s`;
+    const priceOut = el.querySelector("[data-price-out]");
+    const noteOut = el.querySelector("[data-note-out]");
+    const qtyOut = el.querySelector("[data-qty]");
+    const totalOut = el.querySelector("[data-total]");
+    const buy = el.querySelector("[data-buy]");
+    const steps = Array.from(el.querySelectorAll("[data-step]"));
 
-    const qtyOut = deal.querySelector("[data-qty]");
-    const totalOut = deal.querySelector("[data-total]");
-    const buy = deal.querySelector("[data-buy]");
-    const steps = Array.from(deal.querySelectorAll("[data-step]"));
-
-    let qty = 1;
+    const view = { el, price: Number(el.dataset.price) || 0, qty: 1, priceOut, noteOut, paint: null };
 
     const paint = () => {
-      const total = price * qty;
-      if (qtyOut) qtyOut.textContent = String(qty);
+      const total = view.price * view.qty;
+      if (qtyOut) qtyOut.textContent = String(view.qty);
       if (totalOut) totalOut.textContent = money(total);
-      if (buy) {
-        buy.setAttribute(
-          "aria-label",
-          `Buy ${qty} ${qty === 1 ? unit : plural} for ${money(total)}`
-        );
-      }
       steps.forEach((btn) => {
         const step = Number(btn.dataset.step);
-        btn.disabled = step < 0 ? qty <= 1 : qty >= MAX_QTY;
+        btn.disabled = step < 0 ? view.qty <= 1 : view.qty >= MAX_QTY;
       });
+      // Keep the visible label ("Buy $14") inside the accessible name, so
+      // voice control can still say what it sees (WCAG 2.5.3).
+      buy?.setAttribute(
+        "aria-label",
+        `Buy ${money(total)} — ${view.qty} ${view.qty === 1 ? unit : plural}`
+      );
     };
+
+    view.paint = paint;
 
     steps.forEach((btn) => {
       btn.addEventListener("click", () => {
-        const step = Number(btn.dataset.step);
-        qty = Math.min(MAX_QTY, Math.max(1, qty + step));
+        view.qty = Math.min(MAX_QTY, Math.max(1, view.qty + Number(btn.dataset.step)));
         paint();
       });
     });
 
     buy?.addEventListener("click", async () => {
-      const label = buy.dataset.label || buy.textContent;
       buy.disabled = true;
-      buy.dataset.label = label;
       say("Opening checkout…");
 
       try {
         const response = await fetch("/api/checkout", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ deal: deal.dataset.deal, quantity: qty }),
+          body: JSON.stringify({ deal: el.dataset.deal, quantity: view.qty }),
         });
 
         let data = {};
@@ -97,10 +90,7 @@
           return;
         }
 
-        say(
-          data.message || "The till did not answer. Try again in a moment.",
-          "error"
-        );
+        say(data.message || "The till did not answer. Try again in a moment.", "error");
       } catch {
         say("Could not reach the till. Check your connection and try again.", "error");
       }
@@ -109,5 +99,27 @@
     });
 
     paint();
+    return view;
   });
+
+  // The Worker owns the prices. If this fails (a plain static server, an
+  // offline moment), the page keeps the numbers printed in the HTML.
+  (async () => {
+    try {
+      const response = await fetch("/api/deals", { headers: { Accept: "application/json" } });
+      if (!response.ok) return;
+      const data = await response.json();
+
+      for (const deal of data.deals || []) {
+        const view = views.find((candidate) => candidate.el.dataset.deal === deal.id);
+        if (!view || !Number.isFinite(deal.amount)) continue;
+        view.price = deal.amount;
+        if (view.priceOut) view.priceOut.textContent = money(deal.amount);
+        if (view.noteOut && deal.note) view.noteOut.textContent = deal.note;
+        view.paint();
+      }
+    } catch {
+      /* the printed numbers stand */
+    }
+  })();
 })();

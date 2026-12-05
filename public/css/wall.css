@@ -136,17 +136,6 @@ body[data-view="home"] .nav .brand {
   transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
 }
 
-.noscript {
-  padding: 18px 20px;
-  border-top: 1px solid var(--line-2);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  text-align: center;
-  color: var(--muted);
-}
-
 /* --------------------------------------------------------- keyframes */
 @keyframes wallUp {
   from { transform: translate3d(0, 0, 0); }

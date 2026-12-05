@@ -14,22 +14,32 @@ const DEALS = {
   single: {
     id: "single",
     amount: 1400,
+    count: 1,
     name: "Desk Shrine — one card",
     blurb: "Any printed card from the wall.",
   },
   trio: {
     id: "trio",
     amount: 3600,
+    count: 3,
     name: "Desk Shrine — three cards",
     blurb: "Any three printed cards from the wall.",
   },
   shrine: {
     id: "shrine",
     amount: 21600,
+    count: 24,
     name: "Desk Shrine — the whole shrine",
     blurb: "All 24 printed cards, wrapped.",
   },
 };
+
+// The per-card note is derived, never typed twice: $12 a card for the trio,
+// $9 a card for the full set.
+function dealNote(deal) {
+  if (deal.count <= 1) return "each";
+  return `$${Math.round(deal.amount / deal.count / 100)} a card`;
+}
 
 const CANONICAL_ORIGIN = "https://desk-shrine-q1ngy6.freebuff.site";
 const PLATFORM_HOST = /^([a-z0-9-]+\.)*freebuff\.site$/i;
@@ -147,6 +157,22 @@ async function startCheckout(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    // The shop reads its prices from here, so the page and Stripe cannot
+    // disagree. No secret is involved: this is the deal list, not a session.
+    if (url.pathname === "/api/deals") {
+      if (request.method !== "GET" && request.method !== "HEAD") {
+        return json({ message: "GET only." }, 405, { Allow: "GET" });
+      }
+      return json({
+        deals: Object.values(DEALS).map((deal) => ({
+          id: deal.id,
+          amount: deal.amount,
+          count: deal.count,
+          note: dealNote(deal),
+        })),
+      });
+    }
 
     if (url.pathname === "/api/checkout") {
       if (request.method === "POST") return startCheckout(request, env);
