@@ -6,7 +6,7 @@ no framework, no build step, no dependencies, no accounts.
 
 **Live:** <https://desk-shrine-q1ngy6.freebuff.site>
 
-![Desk Shrine](assets/og.jpg)
+![Desk Shrine](public/assets/og.jpg)
 
 ---
 
@@ -135,7 +135,8 @@ freebuff.deploy.json    optional deploy manifest (serves public/)
 - Motion (foil drift, hover tilt, reveals) respects `prefers-reduced-motion`.
 - Images are lazy-loaded except the three on the desk.
 - Fonts are self-hosted, subset to Latin, ~120 KB total.
-- No trackers, no analytics, no third-party requests at runtime.
+- The site makes no third-party requests of its own. Some hosts — Freebuff
+  Sites among them — inject their own analytics beacon at the edge.
 
 ## Credits
 
