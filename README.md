@@ -143,7 +143,11 @@ freebuff.deploy.json    optional deploy manifest (serves public/)
 Art is original and AI-generated for this template — replace it with your own.
 Set in [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif),
 [Inter Tight](https://fonts.google.com/specimen/Inter+Tight) and
-[JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono), all under the
-SIL Open Font License 1.1.
+[JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono).
+
+The bundled woff2 files are redistributed under the SIL Open Font License 1.1
+(<https://scripts.sil.org/OFL>). The nine illustrations in
+`public/assets/cards/` were generated for this template and released under the
+same MIT terms as the code.
 
 MIT licensed. Fork it, rename it, sell your own cards from it.

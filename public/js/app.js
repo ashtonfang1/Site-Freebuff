@@ -433,7 +433,6 @@
             <button class="btn view__stand" type="button" data-stand="${card.id}" aria-pressed="${onDesk}">
               ${onDesk ? "Take off the desk" : "Stand on the desk"}
             </button>
-            <button class="btn btn--ghost" type="button" data-flip>Flip the card</button>
           </div>
 
           <nav class="pager" aria-label="Browse cards">
@@ -515,16 +514,17 @@
   function toggleFlip() {
     const flip = $("#flip");
     if (!flip) return;
-          const on = flip.classList.toggle("is-flipped");
-      flip.setAttribute("aria-pressed", String(on));
 
-      const front = flip.firstElementChild;
-      const back = flip.querySelector(".flip__face--back");
-      if (front) {
-        if (on) front.setAttribute("aria-hidden", "true");
-        else front.removeAttribute("aria-hidden");
-      }
-      if (back) back.setAttribute("aria-hidden", String(!on));
+    const on = flip.classList.toggle("is-flipped");
+    flip.setAttribute("aria-pressed", String(on));
+
+    const front = flip.firstElementChild;
+    const back = flip.querySelector(".flip__face--back");
+    if (front) {
+      if (on) front.setAttribute("aria-hidden", "true");
+      else front.removeAttribute("aria-hidden");
+    }
+    if (back) back.setAttribute("aria-hidden", String(!on));
 
     const btn = $("#flipBtn");
     if (btn) {

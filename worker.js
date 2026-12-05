@@ -13,12 +13,15 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     let response = await env.ASSETS.fetch(request);
+    let status = response.status;
 
-    // Unknown extension-less paths go to the collection rather than a
-    // bare 404. Hash routes never reach the server, so this is only a
-    // courtesy for mistyped URLs.
+    // Unknown extension-less paths get the collection UI, but keep a real
+    // 404 status: this is a courtesy page, not a second copy of the site.
+    // Hash routes never reach the server, and repo files with extensions
+    // still 404 normally.
     if (response.status === 404 && request.method === "GET" && !HAS_EXTENSION.test(url.pathname)) {
       response = await env.ASSETS.fetch(new URL("/", url).toString());
+      status = 404;
     }
 
     if (response.status === 304) return response;
@@ -33,8 +36,8 @@ export default {
     );
 
     return new Response(response.body, {
-      status: response.status,
-      statusText: response.statusText,
+      status,
+      statusText: status === 404 ? "Not Found" : response.statusText,
       headers,
     });
   },
