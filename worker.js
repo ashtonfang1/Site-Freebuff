@@ -15,12 +15,12 @@ export default {
     let response = await env.ASSETS.fetch(request);
     let status = response.status;
 
-    // Unknown extension-less paths get the collection UI, but keep a real
-    // 404 status: this is a courtesy page, not a second copy of the site.
-    // Hash routes never reach the server, and repo files with extensions
-    // still 404 normally.
+    // Unknown extension-less paths get a real not-found page, with a 404
+    // status. Hash routes never reach the server, and repo files with
+    // extensions still 404 normally.
     if (response.status === 404 && request.method === "GET" && !HAS_EXTENSION.test(url.pathname)) {
-      response = await env.ASSETS.fetch(new URL("/", url).toString());
+      const notFound = await env.ASSETS.fetch(new URL("/404.html", url).toString());
+      response = notFound.status === 200 ? notFound : await env.ASSETS.fetch(new URL("/", url).toString());
       status = 404;
     }
 
@@ -32,7 +32,11 @@ export default {
     headers.set("Permissions-Policy", "interest-cohort=()");
     headers.set(
       "Cache-Control",
-      ASSET_CACHE.test(url.pathname) ? "public, max-age=86400" : "public, max-age=0, must-revalidate"
+      status === 404
+        ? "no-store"
+        : ASSET_CACHE.test(url.pathname)
+          ? "public, max-age=86400"
+          : "public, max-age=0, must-revalidate"
     );
 
     return new Response(response.body, {

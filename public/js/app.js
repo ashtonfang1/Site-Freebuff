@@ -92,16 +92,16 @@
       .join("");
 
     const hit = opts.link
-    ? `<a class="tcard__hit" href="#/card/${card.id}" aria-label="Open the ${esc(card.name)} card"></a>`
-    : "";
+      ? `<a class="tcard__hit" href="#/card/${card.id}" aria-label="Open the ${esc(card.name)} card"></a>`
+      : "";
 
-  const standButton = opts.stand
-    ? `<button class="tcard__stand" type="button" data-stand="${card.id}" data-on="${onDesk}" title="${
-        onDesk ? "Take off the desk" : "Stand on the desk"
-      }" aria-label="${
-        onDesk ? `Take ${esc(card.name)} off the desk` : `Stand ${esc(card.name)} on the desk`
-      }">${onDesk ? CHECK : STAND_ICON}</button>`
-    : "";
+    const standButton = opts.stand
+      ? `<button class="tcard__stand" type="button" data-stand="${card.id}" data-on="${onDesk}" title="${
+          onDesk ? "Take off the desk" : "Stand on the desk"
+        }" aria-label="${
+          onDesk ? `Take ${esc(card.name)} off the desk` : `Stand ${esc(card.name)} on the desk`
+        }">${onDesk ? CHECK : STAND_ICON}</button>`
+      : "";
 
     return `
     <article class="tcard" data-id="${card.id}" data-set="${card.set}" data-rarity="${card.rarity}"${
@@ -306,7 +306,7 @@
     }
     if (hint) {
       hint.hidden = list.length === 0;
-      hint.textContent = `Showing ${pad(list.length)} of ${pad(cards.length)} · open a card for the story · ＋ stands it on the desk`;
+      hint.textContent = `Showing ${pad(list.length)} of ${pad(cards.length)} · open a card for the story · ↑ stands it on the desk`;
     }
 
     $$("#setChips .chip").forEach((btn) => {
@@ -621,10 +621,10 @@
     const factSets = $("#factSets");
     if (factSets) factSets.textContent = pad(sets.length);
 
-          $$("#repoLink, #forkBtn").forEach((a) => {
-        if (site.repo) a.href = site.repo;
-        else a.hidden = true;
-      });
+    $$("#repoLink, #forkBtn").forEach((a) => {
+      if (site.repo) a.href = site.repo;
+      else a.hidden = true;
+    });
 
     renderSetChips();
     syncDesk();

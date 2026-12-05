@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not on the desk — Desk Shrine</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 32px;
+    background: radial-gradient(120% 80% at 50% 0%, #1a1310 0%, #0f0c0a 62%);
+    color: #f3eadb;
+    font-family: "Inter Tight", system-ui, sans-serif;
+    text-align: center;
+  }
+  .mark {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 24px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(217, 171, 99, 0.4);
+    border-radius: 50%;
+    color: #d9ab63;
+    font-size: 22px;
+  }
+  .eyebrow {
+    margin: 0;
+    font-family: ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #94826e;
+  }
+  h1 {
+    margin: 12px 0 0;
+    font-family: "Instrument Serif", Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(36px, 8vw, 58px);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+  }
+  p.copy {
+    max-width: 34ch;
+    margin: 16px auto 0;
+    color: #b3a291;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 26px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: #d9ab63;
+    color: #1c1512;
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+  a:hover { background: #eed3a6; }
+  a:focus-visible { outline: 2px solid #f3eadb; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="mark" aria-hidden="true">◆</div>
+  <p class="eyebrow">404 · not on the desk</p>
+  <h1>This one isn’t in the binder.</h1>
+  <p class="copy">The page you asked for isn’t here. The nine cards are.</p>
+  <a href="/">Back to the collection</a>
+</main>
+</body>
+</html>

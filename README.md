@@ -119,6 +119,7 @@ server to keep alive.
 
 ```
 public/index.html       the page shell and copy
+public/404.html         the not-found page (served with a 404 status)
 public/css/style.css    design tokens, desk scene, card component, views
 public/js/data.js       site config, sets, cards — edit this
 public/js/app.js        rendering, desk state, filters, routing
