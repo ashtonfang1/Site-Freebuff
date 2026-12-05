@@ -3,9 +3,9 @@
    fallback for extension-less paths. It runs on Freebuff Sites, Wrangler,
    or anywhere with an ASSETS binding. No dependencies, no build step. */
 
-// Images, fonts and the zip can live in the browser cache for a day. HTML,
-// CSS and JS are unversioned in this template, so they must revalidate — a
-// forker editing js/data.js should never see week-old files.
+// Images and fonts can live in the browser cache for a day. HTML, CSS and JS
+// are unversioned in this template, so they must revalidate — someone editing
+// js/data.js should never see week-old files.
 const ASSET_CACHE = /^\/assets\//;
 const HAS_EXTENSION = /\.[a-z0-9]{2,8}$/i;
 

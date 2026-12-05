@@ -30,8 +30,6 @@
 
   const site = {
     name: "Desk Shrine",
-    // Point this at your own fork when you publish.
-    repo: "https://github.com/ashtonfang1/Site-Freebuff",
   };
 
   const sets = [
@@ -238,11 +236,8 @@
     },
   ];
 
-  /* Cards standing on the desk on a first visit. Three, left to right. */
-  const defaultDesk = ["sera", "yuu", "mio"];
-
   /* Handed to js/app.js. Loaded as a plain script so the site works when
      index.html is opened straight off disk — no server, no build step. */
-  window.DESK_SHRINE = { site, sets, cards, defaultDesk };
+  window.DESK_SHRINE = { site, sets, cards };
 
 })();
