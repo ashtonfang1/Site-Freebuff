@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Desk Shrine</title>
+<meta name="description" content="About Desk Shrine: a small static card wall, made to be forked.">
+<meta name="theme-color" content="#0f0c0a">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/about.css">
+</head>
+<body>
+<a class="skip" href="#about">Skip to the page</a>
+
+<header class="nav">
+  <div class="shell nav__in">
+    <a class="brand" href="index.html" aria-label="Desk Shrine — back to the wall">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__name">desk shrine</span>
+    </a>
+    <a class="nav__link" href="index.html">The wall</a>
+  </div>
+</header>
+
+<main class="shell about" id="about">
+  <p class="eyebrow"><span class="dot" aria-hidden="true"></span>About</p>
+  <h1>Desk <em>Shrine</em></h1>
+  <p class="about__lede">A wall of fictional cards for the desk. The whole thing is a small template — fork it, swap the art, make the deck yours.</p>
+
+  <div class="about__grid">
+    <section>
+      <h2>The template</h2>
+      <p>Plain HTML, CSS and JavaScript, with no framework, no build step and no dependencies. Every card, set and story lives in <code>public/js/data.js</code>. Add a card there and the wall, the pager and the card back follow.</p>
+      <a class="about__repo" href="https://github.com/ashtonfang1/Site-Freebuff" target="_blank" rel="noreferrer">GitHub repository <span aria-hidden="true">↗</span></a>
+    </section>
+    <section>
+      <h2>Fork it</h2>
+      <p>Fork the repository, replace the portraits in <code>public/assets/cards/</code>, edit the cards, and serve the <code>public/</code> folder. Nothing needs installing. The code is MIT licensed.</p>
+      <p><a class="about__text-link" href="https://github.com/ashtonfang1/Site-Freebuff/fork">Fork on GitHub</a> · <a class="about__text-link" href="https://github.com/ashtonfang1/Site-Freebuff/blob/main/LICENSE">Read the license</a></p>
+    </section>
+    <section>
+      <h2>Credits</h2>
+      <p>Set in Instrument Serif, Inter Tight and JetBrains Mono, served locally under the SIL Open Font License. The portraits are AI-generated for this fictional set. All cards and stories are invented.</p>
+    </section>
+    <section>
+      <h2>Colophon</h2>
+      <p>One static page, two looping columns. Even cards drift up, odd cards drift down. Hover or focus holds a column; the pause control stops both; reduced motion lays every card out still.</p>
+    </section>
+  </div>
+
+  <p class="about__back"><a href="index.html">← Back to the wall</a></p>
+</main>
+
+<footer class="foot foot--slim">
+  <div class="shell foot__line foot__line--end">
+    <a class="foot__top" href="#about">Top ↑</a>
+  </div>
+</footer>
+</body>
+</html>

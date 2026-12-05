@@ -36,6 +36,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
   margin: 0;
   background: var(--ink);
   color: var(--paper);
@@ -46,6 +49,8 @@ body {
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
+
+main { flex: 1 0 auto; }
 
 body[data-view="card"] { background: #0c0908; }
 
@@ -145,6 +150,19 @@ em { font-style: italic; }
   flex: none;
 }
 .brand:hover .brand__mark { transform: rotate(90deg); }
+.nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+.nav__link:hover { color: var(--paper); }
 
 /* ----------------------------------------------------------- the card */
 .tcard {
@@ -794,7 +812,32 @@ em { font-style: italic; }
   background: #0c0908;
   border-top: 1px solid var(--line-2);
 }
-.brand--foot { font-size: 21px; }
+.foot--slim {
+  display: flex;
+  align-items: center;
+  min-height: 50px;
+  padding-block: 0;
+}
+.foot__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+}
+.foot__line--end { justify-content: flex-end; }
+.foot__top {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+.foot__top:hover { color: var(--paper); }
 /* -------------------------------------------------------- small screens */
 @media (max-width: 560px) {
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }

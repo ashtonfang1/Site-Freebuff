@@ -6,15 +6,14 @@
 
 body[data-view="card"] .stage { display: none; }
 
-.nav__count {
-  margin-left: auto;
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--muted-2);
+/* The giant title carries the name on the wall; hiding the small wordmark
+   keeps it from being said twice before the cards. */
+body[data-view="home"] .nav .brand__name { display: none; }
+body[data-view="home"] .nav .brand {
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
 }
-.nav__count b { color: var(--paper); font-weight: 500; }
 
 /* ------------------------------------------------------------- stage */
 .stage {
@@ -53,13 +52,12 @@ body[data-view="card"] .stage { display: none; }
 .stage__intro > *:nth-child(2) { animation-delay: 0.06s; }
 .stage__intro > *:nth-child(3) { animation-delay: 0.12s; }
 .stage__intro > *:nth-child(4) { animation-delay: 0.18s; }
-.stage__intro > *:nth-child(5) { animation-delay: 0.24s; }
 
 .stage h1 {
-  margin: 16px 0 0;
+  margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(44px, 5.4vw, 82px);
+  font-size: clamp(48px, 6.4vw, 88px);
   line-height: 0.92;
   letter-spacing: -0.024em;
 }
@@ -93,7 +91,6 @@ body[data-view="card"] .stage { display: none; }
   background: var(--line);
 }
 .stage__intro .coarse,
-.stage__intro .still-line,
 .stage__intro .still-hint { display: none; }
 @media (hover: none) {
   .stage__intro .fine { display: none; }
@@ -212,32 +209,6 @@ body[data-view="card"] .stage { display: none; }
   color: var(--muted);
 }
 
-/* ------------------------------------------------------- slim footer */
-.foot--slim { padding-block: 14px; }
-.foot__line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px 24px;
-}
-.foot__line p {
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted-2);
-}
-.foot__top {
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-  transition: color 0.2s;
-}
-.foot__top:hover { color: var(--paper); }
-
 /* --------------------------------------------------------- keyframes */
 @keyframes wallUp {
   from { transform: translate3d(0, 0, 0); }
@@ -280,8 +251,6 @@ body[data-view="card"] .stage { display: none; }
   .stage__hint { margin-top: 18px; }
   .stage__intro { padding-block: 26px 14px; }
   .wall__item { margin-bottom: 14px; }
-  .foot__line { justify-content: flex-start; }
-  .foot__top { margin-left: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -303,12 +272,11 @@ body[data-view="card"] .stage { display: none; }
     animation: none;
   }
   .wall__track { position: static; animation: none; }
+  .stage__col--down .wall__track { animation-name: none; }
   .wall__item[aria-hidden="true"] { display: none; }
   .stage__intro > * { animation: none; }
-  .stage__intro .motion-line,
   .stage__intro .motion-hint,
   .wall-toggle { display: none; }
-  .stage__intro .still-line { display: inline; }
   .stage__intro .still-hint { display: inline; }
 }
 

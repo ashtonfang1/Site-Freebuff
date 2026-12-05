@@ -1,0 +1,106 @@
+/* =====================================================================
+   ABOUT — the one page that talks about the template.
+   ===================================================================== */
+
+.about {
+  max-width: 900px;
+  padding-block: clamp(48px, 7vw, 90px) clamp(64px, 9vw, 120px);
+}
+.about h1 {
+  margin: 16px 0 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(52px, 8vw, 92px);
+  line-height: 0.94;
+  letter-spacing: -0.024em;
+}
+.about h1 em { font-style: italic; color: #eed3a6; }
+.about__lede {
+  max-width: 56ch;
+  margin-top: 18px;
+  font-family: var(--font-display);
+  font-size: clamp(21px, 2.2vw, 28px);
+  line-height: 1.45;
+  color: #e2c99d;
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px 52px;
+  margin-top: clamp(40px, 6vw, 68px);
+}
+.about__grid section {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.about h2 {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+.about__grid p {
+  max-width: 58ch;
+  margin-top: 12px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.about code {
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  color: #d9cdbb;
+}
+.about a { color: var(--paper); }
+.about__text-link {
+  color: var(--paper);
+  text-decoration: underline;
+  text-decoration-color: rgba(217, 171, 99, 0.5);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s;
+}
+.about__text-link:hover { text-decoration-color: var(--brass); }
+.about__repo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 8px;
+  border-bottom: 1px solid rgba(217, 171, 99, 0.38);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--paper);
+  transition: border-color 0.2s;
+}
+.about__repo:hover { border-color: var(--brass); }
+.about__repo span { color: var(--brass); }
+.about__back {
+  margin-top: clamp(44px, 6vw, 64px);
+  padding-top: 22px;
+  border-top: 1px solid var(--line-2);
+}
+.about__back a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+.about__back a:hover { color: var(--paper); }
+
+@media (max-width: 700px) {
+  .about__grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .about__grid p { font-size: 14px; }
+}

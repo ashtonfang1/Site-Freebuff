@@ -45,7 +45,6 @@
   const markOf = (id) => MARKS[setById(id).mark] || MARKS.spark;
 
   const baseTitle = document.title;
-  let currentCard = null;
 
   /* -------------------------------------------------------- card markup */
   function cardHTML(card, opts = {}) {
@@ -134,30 +133,21 @@
     // Even indices drift up, odd indices drift down. Each track is rendered
     // twice so the loop can travel exactly half its height and restart with
     // no seam; the second copy is hidden from assistive tech and tab order.
+    // Start the two loops at different points so the first screen already
+    // shows cards from across the collection, not the same opening pair.
     const columns = [
-      { target: "#wallUp", list: cards.filter((_, i) => i % 2 === 0) },
-      { target: "#wallDown", list: cards.filter((_, i) => i % 2 === 1) },
+      { target: "#wallUp", list: cards.filter((_, i) => i % 2 === 0), phase: 0.33 },
+      { target: "#wallDown", list: cards.filter((_, i) => i % 2 === 1), phase: 0.42 },
     ];
 
-    columns.forEach(({ target, list }) => {
+    columns.forEach(({ target, list, phase }) => {
       const el = $(target);
       if (!el || !list.length) return;
-      el.innerHTML = `<div class="wall__track" style="--dur:${list.length * 12}s">${list
+      const dur = list.length * 12;
+      const delay = -(dur * phase).toFixed(1);
+      el.innerHTML = `<div class="wall__track" data-delay="${delay}s" style="--dur:${dur}s;animation-delay:${delay}s">${list
         .map((card, i) => wallItem(card, false, i))
         .join("")}${list.map((card, i) => wallItem(card, true, i)).join("")}</div>`;
-    });
-  }
-
-  function setCounts() {
-    const counts = [
-      ["#cardCount", cards.length],
-      ["#setCount", sets.length],
-      ["#footCardCount", cards.length],
-      ["#footSetCount", sets.length],
-    ];
-    counts.forEach(([sel, n]) => {
-      const el = $(sel);
-      if (el) el.textContent = pad(n);
     });
   }
 
@@ -257,7 +247,6 @@
   function openCard(card) {
     const view = $("#view");
     if (!view) return;
-    currentCard = card;
     view.innerHTML = viewHTML(card);
     view.hidden = false;
     document.body.dataset.view = "card";
@@ -270,7 +259,6 @@
   function closeCard() {
     const view = $("#view");
     if (!view) return;
-    currentCard = null;
     view.hidden = true;
     view.innerHTML = "";
     document.body.dataset.view = "home";
@@ -281,9 +269,13 @@
     }
   }
 
-  function route() {
+  function routedCard() {
     const match = location.hash.match(/^#\/card\/([A-Za-z0-9_-]+)/);
-    const card = match ? cardById(match[1]) : null;
+    return match ? cardById(match[1]) : null;
+  }
+
+  function route() {
+    const card = routedCard();
     if (card) openCard(card);
     else closeCard();
   }
@@ -337,7 +329,6 @@
   }
 
   function init() {
-    setCounts();
     renderWall();
     wireTilt(document);
 
@@ -374,6 +365,7 @@
         col.scrollTop = 0;
         if (!track) return;
         track.style.animation = "";
+        if (track.dataset.delay) track.style.animationDelay = track.dataset.delay;
         track.style.transform = "";
       });
     });
@@ -387,6 +379,7 @@
         const track = col.querySelector(".wall__track");
         if (track) {
           track.style.animation = "";
+          if (track.dataset.delay) track.style.animationDelay = track.dataset.delay;
           track.style.transform = "";
         }
       });
@@ -427,17 +420,19 @@
         return;
       }
 
-      if (document.body.dataset.view !== "card" || !currentCard) return;
+      if (document.body.dataset.view !== "card") return;
+      const card = routedCard();
+      if (!card) return;
       if (event.target.closest?.("input, textarea, select")) return;
 
       if (event.key === "f" || event.key === "F") {
         event.preventDefault();
         toggleFlip();
       } else if (event.key === "ArrowRight") {
-        const idx = cards.indexOf(currentCard);
+        const idx = cards.indexOf(card);
         location.hash = `#/card/${cards[(idx + 1) % cards.length].id}`;
       } else if (event.key === "ArrowLeft") {
-        const idx = cards.indexOf(currentCard);
+        const idx = cards.indexOf(card);
         location.hash = `#/card/${cards[(idx - 1 + cards.length) % cards.length].id}`;
       }
     });
