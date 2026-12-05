@@ -18,33 +18,34 @@ no framework, no build step, no dependencies, no accounts.
   search. Hover a card to move the foil; click it for the full story.
 - **The card page.** A big card you can flip to see its back, with the stats,
   the print details and — the actual point — a note on why it is on the desk.
-- **The template.** Everything is driven by one array in `js/data.js`. Swap in
-  your own cards, change four CSS variables, publish anywhere.
+- **The template.** Everything is driven by one array in `public/js/data.js`.
+  Swap in your own cards, change four CSS variables, publish anywhere.
 
 ## Run it
 
-No install. Open `index.html` — the site runs straight off disk, no server and
-no build step. Browsers block webfonts on `file://`, so serve the folder when
-you want the intended typography:
+No install. Open `public/index.html` — the site runs straight off disk, no
+server and no build step. Browsers block webfonts on `file://`, so serve the
+folder when you want the intended typography:
 
 ```sh
+cd public
 python3 -m http.server 3000
 # http://localhost:3000
 ```
 
 ## Make it yours
 
-1. **Add your art.** Put portrait images in `assets/cards/`. Any size works; the
-   frame crops to fit. If the crop lands badly on a face, set `focus` — it is
-   passed straight to `object-position`.
-2. **Edit `js/data.js`.** Copy one card object, change its fields, delete the
-   cards you do not have. The grid, the counts, the filters, the desk and the
-   card pages all follow from the data. Nothing else needs touching.
-3. **Change the palette.** `:root` in `css/style.css` holds the whole look:
-   `--ink`, `--paper`, `--brass`, `--font-*`. The card frames are driven by
-   `--c-frame`, `--c-ink` and `--c-accent` in the `.tcard` block.
-4. **Change the words.** Hero and fork copy live in `index.html`. Set
-   `site.repo` in `js/data.js` to your own repository.
+1. **Add your art.** Put portrait images in `public/assets/cards/`. Any size
+   works; the frame crops to fit. If the crop lands badly on a face, set
+   `focus` — it is passed straight to `object-position`.
+2. **Edit `public/js/data.js`.** Copy one card object, change its fields, delete
+   the cards you do not have. The grid, the counts, the filters, the desk and
+   the card pages all follow from the data. Nothing else needs touching.
+3. **Change the palette.** `:root` in `public/css/style.css` holds the whole
+   look: `--ink`, `--paper`, `--brass`, `--font-*`. The card frames are driven
+   by `--c-frame`, `--c-ink` and `--c-accent` in the `.tcard` block.
+4. **Change the words.** Hero and fork copy live in `public/index.html`. Set
+   `site.repo` in `public/js/data.js` to your own repository.
 
 ### Card fields
 
@@ -70,24 +71,26 @@ Each entry in `sets` needs an `id`, a `name`, a `mark` (`spark`, `star` or
 `wave`) and a `color` for the filter dots. Add a set by adding an object there,
 then point cards at its `id`.
 
-`defaultDesk` at the bottom of `js/data.js` sets the three cards that start on
-the desk, left to right.
+`defaultDesk` at the bottom of `public/js/data.js` sets the three cards that
+start on the desk, left to right.
 
 ## Publishing notes
 
-The GitHub buttons point at `site.repo` in `js/data.js` — this repository. If
-you fork it, set `site.repo` to your own; if it is empty the buttons hide.
+The GitHub buttons point at `site.repo` in `public/js/data.js` — this
+repository. If you fork it, set `site.repo` to your own; if it is empty the
+buttons hide.
 
-`og:url`, `og:image` and `twitter:image` in `index.html` use the live origin.
-Swap that origin if you publish under your own domain.
+`og:url`, `og:image` and `twitter:image` in `public/index.html` use the live
+origin. Swap that origin if you publish under your own domain.
 
-The published site offers a working download at `assets/desk-shrine.zip`, so
-people can take the folder without a repository. Rebuild it after edits:
+The published site offers a working download at
+`public/assets/desk-shrine.zip`: the whole project folder, site included, so
+people can take it without a repository. Rebuild it after edits:
 
 ```sh
-rm -f assets/desk-shrine.zip
-zip -rq assets/desk-shrine.zip index.html css js assets README.md LICENSE \
-  worker.js freebuff.deploy.json -x "assets/desk-shrine.zip"
+rm -f public/assets/desk-shrine.zip
+zip -rq public/assets/desk-shrine.zip public README.md LICENSE worker.js \
+  freebuff.deploy.json -x "public/assets/desk-shrine.zip"
 ```
 
 Nothing else needs configuring: the site has no build step and no server
@@ -102,9 +105,11 @@ that. If you change cards or CSS, the Worker deliberately revalidates
 HTML/JS/CSS, so returning visitors get the new files.
 
 - **Freebuff Sites** — the included `freebuff.deploy.json` and `worker.js` are a
-  ready manifest: build nothing, deploy the folder.
-- **GitHub Pages** — push to a repo, point Pages at the root.
-- **Netlify / Cloudflare Pages / Vercel** — no build command, publish directory `/`.
+  ready manifest: build nothing, deploy the folder (it publishes `public/`).
+- **GitHub Pages** — publish `public/` with a Pages action, or copy it to `docs/`
+  and point Pages at `/docs`.
+- **Netlify / Cloudflare Pages / Vercel** — no build command, publish directory
+  `/public`.
 - **Any bucket or box** — `rsync`, drag and drop, whatever.
 
 Card links are hash routes (`#/card/yuu`), so there are no rewrite rules and no
@@ -113,16 +118,15 @@ server to keep alive.
 ## Files
 
 ```
-index.html            the page shell and copy
-css/style.css         design tokens, desk scene, card component, views
-js/data.js            site config, sets, cards — edit this
-js/app.js             rendering, desk state, filters, routing
-assets/cards/         nine illustrations (replace these)
-assets/fonts/         self-hosted woff2 + @font-face
-assets/favicon.svg    favicon
-assets/og.jpg         social preview image
-worker.js             optional Cloudflare Worker entrypoint
-freebuff.deploy.json  optional deploy manifest
+public/index.html       the page shell and copy
+public/css/style.css    design tokens, desk scene, card component, views
+public/js/data.js       site config, sets, cards — edit this
+public/js/app.js        rendering, desk state, filters, routing
+public/assets/cards/    nine illustrations (replace these)
+public/assets/fonts/    self-hosted woff2 + @font-face
+public/assets/          favicon, social preview, download zip
+worker.js               optional Cloudflare Worker entrypoint
+freebuff.deploy.json    optional deploy manifest (serves public/)
 ```
 
 ## Accessibility and performance notes
