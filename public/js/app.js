@@ -78,7 +78,7 @@
         </div>
         <p class="tcard__epithet">${esc(card.epithet)}</p>
         <div class="tcard__art">
-          <img src="${esc(card.art)}" alt="${esc(card.alt)}" decoding="async" style="object-position:${esc(card.focus || "50% 30%")}">
+          <img src="${esc(card.art)}" alt="${esc(card.alt)}" loading="lazy" decoding="async" style="object-position:${esc(card.focus || "50% 30%")}">
           <span class="tcard__foil" aria-hidden="true"></span>
           <span class="tcard__sheen" aria-hidden="true"></span>
           <span class="tcard__rar"><i>${pips}</i>${rar.label}</span>
@@ -136,8 +136,8 @@
     // Start the two loops at different points so the first screen already
     // shows cards from across the collection, not the same opening pair.
     const columns = [
-      { target: "#wallUp", list: cards.filter((_, i) => i % 2 === 0), phase: 0.33 },
-      { target: "#wallDown", list: cards.filter((_, i) => i % 2 === 1), phase: 0.42 },
+      { target: "#wallUp", list: cards.filter((_, i) => i % 2 === 0), phase: 0.31 },
+      { target: "#wallDown", list: cards.filter((_, i) => i % 2 === 1), phase: 0.52 },
     ];
 
     columns.forEach(({ target, list, phase }) => {
@@ -338,6 +338,7 @@
       wallToggle.addEventListener("click", () => {
         const paused = stage.dataset.paused !== "true";
         stage.dataset.paused = String(paused);
+        wallToggle.setAttribute("aria-pressed", String(paused));
         const label = wallToggle.querySelector("span");
         if (label) label.textContent = paused ? "Play the wall" : "Pause the wall";
       });

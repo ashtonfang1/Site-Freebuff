@@ -22,8 +22,9 @@ no dependencies, no accounts, no tracking of its own.
   every card out still.
 - **The card.** A large front and back that flip with a button, the `F` key, or
   Enter/Space. Arrow keys browse to the next card; Escape returns to the wall.
-- **The home.** Only the name, one line and the wall. The template, fork and
-  GitHub notes live on `public/about.html`, linked from the header.
+- **The home.** The name, one line, the hover/tap hint and the pause control,
+  then the wall. The template, fork and GitHub notes live on
+  `public/about.html`, linked from the header.
 - **One data file.** Cards, sets, names, stories and art paths all live in
   `public/js/data.js`. Add another card and the wall and pager follow.
 
@@ -51,7 +52,8 @@ webfonts on `file://`.
 3. **Look.** `:root` in `public/css/style.css` holds the palette and fonts.
    The wall itself is `public/css/wall.css`; the about page is
    `public/css/about.css`.
-4. **Words.** The home is deliberately just “Desk Shrine” and one line. The
+4. **Words.** The home is deliberately just “Desk Shrine”, one line and the
+   wall controls. The
    project notes, fork instructions and GitHub link are on `public/about.html`,
    linked from the header, not the home.
 

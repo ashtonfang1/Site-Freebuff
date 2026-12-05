@@ -37,19 +37,16 @@
       id: "ember",
       name: "Ember Court",
       mark: "spark", // spark | star | wave
-      color: "#e8834f", // the dot on the filter chips
     },
     {
       id: "neon",
       name: "Neon Hours",
       mark: "star",
-      color: "#ff77b7",
     },
     {
       id: "tide",
       name: "Tidebound",
       mark: "wave",
-      color: "#7ad8cc",
     },
   ];
 

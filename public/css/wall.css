@@ -275,6 +275,9 @@ body[data-view="home"] .nav .brand {
   .stage__col--down .wall__track { animation-name: none; }
   .wall__item[aria-hidden="true"] { display: none; }
   .stage__intro > * { animation: none; }
+  .wall__item .tcard[data-tilt]:hover .tcard__in { transform: none; }
+  .tcard[data-rarity="holo"] .tcard__foil,
+  .tcard[data-rarity="secret"] .tcard__foil { animation: none; }
   .stage__intro .motion-hint,
   .wall-toggle { display: none; }
   .stage__intro .still-hint { display: inline; }
