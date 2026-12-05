@@ -1,9 +1,9 @@
 # Desk Shrine
 
 An animated wall of 24 fictional character cards on a dark stage. Even-indexed
-cards drift up one column; odd-indexed cards drift down the other. Hover or
-focus a column to hold it still; open a card for its story; flip it to see the
-back.
+cards drift up one column; odd-indexed cards drift down the other, and the loops
+never stop on their own. Open a card for its story; flip it to see the back.
+A small shop at `/shop` sells the cards as prints in one-time payments.
 
 **Live:** <https://desk-shrine-q1ngy6.freebuff.site>
 
@@ -17,16 +17,17 @@ no dependencies, no accounts, no tracking of its own.
 ## What is in here
 
 - **The wall.** Twenty-four big cards across three sets, looping in opposite
-  directions from one data array. The columns pause under the pointer and while
-  a card has keyboard focus; a pause control stops both; reduced motion lays
-  every card out still.
+  directions from one data array. Cards keep moving; keyboard focus lays a
+  column still so a focused card can be read, and reduced motion lays every
+  card out flat.
 - **The card.** A large front and back that flip with a button, the `F` key, or
   Enter/Space. Arrow keys browse to the next card; Escape returns to the wall.
-- **The home.** The name, one line, the hover/tap hint and the pause control,
-  then the wall. The template, fork and GitHub notes live on
-  `public/about.html`, linked from the header.
-- **One data file.** Cards, sets, names, stories and art paths all live in
-  `public/js/data.js`. Add another card and the wall and pager follow.
+- **The shop.** `/shop` offers three deals — one card, three cards, all 24 —
+  each with a quantity stepper. The order is always a single Stripe Checkout
+  payment, never a subscription, and the quantity can be changed again in the
+  basket.
+- **The type.** Zodiak (display), Author (UI) and Fragment Mono (labels),
+  self-hosted in `public/assets/fonts/` under the SIL Open Font License.
 
 ## Run it
 
@@ -39,7 +40,28 @@ python3 -m http.server 3000
 ```
 
 Opening `public/index.html` straight off disk also works, though browsers block
-webfonts on `file://`.
+webfonts on `file://`. The shop's checkout needs the Worker (below) — static
+servers will answer `/api/checkout` with a 404.
+
+## The shop
+
+`public/shop.html` is a static page. The only server-side piece is
+`POST /api/checkout` in `worker.js`, which validates the deal, clamps the
+quantity to 1–99 and creates a Stripe Checkout Session in `mode=payment`.
+
+Prices live in the `DEALS` map at the top of `worker.js` (in cents). The page's
+`data-price` attributes only preview them; the Worker is what Stripe charges.
+
+To take money, add the Stripe secret key to the hosting environment:
+
+1. Stripe dashboard → **Developers → API keys** → copy the secret key
+   (`sk_live_…` or `sk_test_…`).
+2. Freebuff Sites → the project → **Secrets** → add `STRIPE_SECRET_KEY`.
+3. Redeploy so the Worker picks it up.
+
+Without that variable the route answers `503` and the shop says the till is not
+open yet — it never fails silently. The key is only ever read inside the
+Worker; nothing is written to the page or the repository.
 
 ## Make it yours
 
@@ -49,13 +71,13 @@ webfonts on `file://`.
 2. **Cards.** Edit `public/js/data.js`. Copy one card object, change its fields,
    delete the ones you do not want. The columns split by index — even cards
    drift up, odd cards drift down — so any number of cards works.
-3. **Look.** `:root` in `public/css/style.css` holds the palette and fonts.
-   The wall itself is `public/css/wall.css`; the about page is
-   `public/css/about.css`.
-4. **Words.** The home is deliberately just “Desk Shrine”, one line and the
-   wall controls. The
-   project notes, fork instructions and GitHub link are on `public/about.html`,
-   linked from the header, not the home.
+3. **Look.** `:root` in `public/css/style.css` holds the palette and the three
+   font stacks. The wall is `public/css/wall.css`, the shop is
+   `public/css/shop.css`, the about page is `public/css/about.css`.
+4. **Words.** The home is deliberately just “Desk Shrine”, one line, and the
+   wall. The project notes, fork instructions and GitHub link are on
+   `public/about.html`; the shop is linked from the footer of the home and
+   about pages.
 
 ### Card fields
 

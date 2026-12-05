@@ -5,12 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About — Desk Shrine</title>
 <meta name="description" content="About Desk Shrine: a small static card wall, made to be forked.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About — Desk Shrine">
+<meta property="og:description" content="A small static card wall, made to be forked.">
+<meta property="og:url" content="https://desk-shrine-q1ngy6.freebuff.site/about">
+<meta property="og:image" content="https://desk-shrine-q1ngy6.freebuff.site/assets/og-wall.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f0c0a">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/zodiak-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/zodiak-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/author-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/about.css">
@@ -46,11 +52,11 @@
     </section>
     <section>
       <h2>Credits</h2>
-      <p>Set in Instrument Serif, Inter Tight and JetBrains Mono, served locally under the SIL Open Font License. The portraits are AI-generated for this fictional set. All cards and stories are invented.</p>
+      <p>Set in Zodiak, Author and Fragment Mono, served locally under the SIL Open Font License. The portraits are AI-generated for this fictional set. All cards and stories are invented.</p>
     </section>
     <section>
       <h2>Colophon</h2>
-      <p>One static page, two looping columns. Even cards drift up, odd cards drift down. Hover or focus holds a column; the pause control stops both; reduced motion lays every card out still.</p>
+      <p>Two looping columns that never stop on their own. Even cards drift up, odd cards drift down; keyboard focus lays a column still so a card can be read, and reduced motion lays them all out flat. The shop is one more static page, with a single Worker route that opens a one-time Stripe Checkout session.</p>
     </section>
   </div>
 
@@ -58,7 +64,8 @@
 </main>
 
 <footer class="foot foot--slim">
-  <div class="shell foot__line foot__line--end">
+  <div class="shell foot__line">
+    <a class="foot__shop" href="shop.html">Shop <span aria-hidden="true">→</span></a>
     <a class="foot__top" href="#about">Top ↑</a>
   </div>
 </footer>

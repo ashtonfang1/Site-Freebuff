@@ -332,18 +332,6 @@
     renderWall();
     wireTilt(document);
 
-    const stage = $("#wall");
-    const wallToggle = $("#wallToggle");
-    if (stage && wallToggle) {
-      wallToggle.addEventListener("click", () => {
-        const paused = stage.dataset.paused !== "true";
-        stage.dataset.paused = String(paused);
-        wallToggle.setAttribute("aria-pressed", String(paused));
-        const label = wallToggle.querySelector("span");
-        if (label) label.textContent = paused ? "Play the wall" : "Pause the wall";
-      });
-    }
-
     // Keyboard focus: a card inside a moving track can be far outside the
     // clipped column, and scrolling cannot reach a transform. While a card
     // has focus, lay that track still with the focused card at the top of

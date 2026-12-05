@@ -1,33 +1,54 @@
-/* Self-hosted webfonts (SIL Open Font License 1.1). Regenerate with the script in README. */
+/* Self-hosted webfonts, all served from this folder under the SIL Open Font
+   License 1.1. Zodiak and Author come from Fontshare; Fragment Mono from
+   Google Fonts. Latin subset only — the site has no other scripts. */
+
 @font-face {
-  font-family: 'Instrument Serif';
+  font-family: 'Zodiak';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./zodiak-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Zodiak';
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url('./instrument-serif-italic.woff2') format('woff2');
+  src: url('./zodiak-400-italic.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+
 @font-face {
-  font-family: 'Instrument Serif';
+  font-family: 'Author';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('./instrument-serif.woff2') format('woff2');
+  src: url('./author-400.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: 'Inter Tight';
+  font-family: 'Author';
   font-style: normal;
-  font-weight: 400 800;
+  font-weight: 500;
   font-display: swap;
-  src: url('./inter-tight.woff2') format('woff2');
+  src: url('./author-500.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: 'JetBrains Mono';
+  font-family: 'Author';
   font-style: normal;
-  font-weight: 400 500;
+  font-weight: 700;
   font-display: swap;
-  src: url('./jetbrains-mono.woff2') format('woff2');
+  src: url('./author-700.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Fragment Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fragment-mono.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }

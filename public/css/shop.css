@@ -1,0 +1,296 @@
+/* =====================================================================
+   SHOP — three deals, a stepper each, one one-time checkout.
+   Loaded after style.css; everything below is scoped to .shop/.deal.
+   ===================================================================== */
+
+.shop {
+  max-width: 1120px;
+  padding-block: clamp(44px, 6vw, 76px) clamp(56px, 8vw, 96px);
+}
+
+.shop h1 {
+  margin: 16px 0 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(44px, 6.6vw, 76px);
+  line-height: 0.96;
+  letter-spacing: -0.024em;
+}
+.shop h1 em { font-style: italic; color: #eed3a6; }
+.shop__lede {
+  max-width: 54ch;
+  margin-top: 18px;
+  font-size: clamp(15px, 1.3vw, 17px);
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* ------------------------------------------------------------ the deals */
+.deals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(22px, 3.4vw, 44px);
+  margin-top: clamp(38px, 5vw, 60px);
+}
+
+.deal {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.deal--pick { border-top-color: rgba(217, 171, 99, 0.55); }
+
+.deal__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+.deal__no { color: var(--brass); }
+.deal--pick .deal__tag { color: var(--brass); }
+
+/* the fan of prints */
+.deal__art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(178px, 17vw, 208px);
+  margin: 14px 0 22px;
+  isolation: isolate;
+}
+.deal__art::before {
+  content: "";
+  position: absolute;
+  inset: 4% -6%;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(52% 48% at 50% 56%, rgba(217, 171, 99, 0.14), transparent 72%);
+}
+.deal__art img {
+  position: absolute;
+  width: clamp(104px, 9.4vw, 122px);
+  aspect-ratio: 1 / 1.52;
+  object-fit: cover;
+  border-radius: 6px;
+  z-index: var(--z, 1);
+  box-shadow:
+    0 22px 34px -22px rgba(0, 0, 0, 0.95),
+    0 0 0 1px rgba(217, 171, 99, 0.2),
+    0 0 0 4px rgba(15, 12, 10, 0.9);
+  /* --spread narrows the fan where the column is narrow, so the prints never
+     run into the copy beside them. */
+  transform: translateX(calc(var(--x, 0) * var(--spread, 1) * 1px)) rotate(calc(var(--r, 0) * 1deg));
+  transition: transform 0.5s var(--ease);
+}
+.deal:hover .deal__art img,
+.deal:focus-within .deal__art img {
+  transform: translateX(calc(var(--x, 0) * var(--spread, 1) * 1px)) translateY(-5px) rotate(calc(var(--r, 0) * 1deg));
+}
+
+.deal__name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(26px, 2.5vw, 32px);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+.deal__copy {
+  max-width: 30ch;
+  min-height: 3.2em;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.deal__price {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-2);
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1;
+  color: var(--paper);
+}
+.deal__price i {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+/* ---------------------------------------------------------- the controls */
+.deal__buy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.stepper__btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 100%;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 1;
+  color: var(--muted);
+  transition: color 0.2s, background 0.2s;
+}
+.stepper__btn:hover:not(:disabled) { color: var(--paper); background: rgba(243, 234, 219, 0.06); }
+.stepper__btn:disabled { color: rgba(162, 145, 125, 0.32); cursor: default; }
+.stepper__btn:focus-visible { outline-offset: -3px; }
+.stepper__n {
+  min-width: 2.1ch;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--paper);
+}
+
+.deal__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--brass);
+  color: #1a1209;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background 0.2s, opacity 0.2s;
+}
+.deal__btn:hover:not(:disabled) { background: #e6bf80; }
+.deal__btn:disabled { opacity: 0.55; cursor: progress; }
+.deal__btn span {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+}
+
+/* -------------------------------------------------------------- the fine print */
+.shop__status {
+  min-height: 1.6em;
+  margin-top: 26px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+.shop__status[data-state="error"] { color: #e29377; }
+
+.shop__note {
+  max-width: 64ch;
+  margin-top: 10px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-2);
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.shop__note p + p { margin-top: 10px; }
+.shop__fine {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  line-height: 1.8;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.shop__back {
+  margin-top: clamp(38px, 5vw, 56px);
+  padding-top: 22px;
+  border-top: 1px solid var(--line-2);
+}
+.shop__back a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+.shop__back a:hover { color: var(--paper); }
+
+/* ------------------------------------------------------------- responsive */
+@media (max-width: 900px) {
+  .deals { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .deal {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-areas:
+      "art head"
+      "art name"
+      "art copy"
+      "art price"
+      "art buy";
+    align-content: start;
+    column-gap: clamp(18px, 4vw, 32px);
+    padding-bottom: 6px;
+  }
+  .deal__head { grid-area: head; }
+  .deal__art { grid-area: art; height: 186px; margin: 26px 0 0; align-self: start; }
+  .deal__name { grid-area: name; }
+  .deal__copy { grid-area: copy; min-height: 0; }
+  .deal__price { grid-area: price; }
+  .deal__buy { grid-area: buy; }
+}
+
+/* Side-by-side deals get a narrower fan so the prints stay in their column. */
+@media (max-width: 900px) and (min-width: 621px) {
+  .deal__art { --spread: 0.5; }
+  .deal__art img { width: 104px; }
+}
+
+@media (max-width: 620px) {
+  .deal {
+    display: flex;
+    padding-bottom: 0;
+  }
+  .deal__art { align-self: stretch; height: 196px; margin: 14px 0 20px; }
+  .deal__art img { width: 106px; }
+  .deal__buy { flex-wrap: wrap; }
+  .deal__btn { min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deal:hover .deal__art img,
+  .deal:focus-within .deal__art img {
+    transform: translateX(calc(var(--x, 0) * var(--spread, 1) * 1px)) rotate(calc(var(--r, 0) * 1deg));
+  }
+}
