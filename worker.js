@@ -11,45 +11,43 @@
 const MAX_QTY = 99;
 
 const DEALS = {
-  single: {
-    id: "single",
-    amount: 1400,
-    count: 1,
-    name: "Desk Shrine — one card",
-    blurb: "Any printed card from the wall.",
-  },
-  trio: {
-    id: "trio",
-    amount: 3600,
-    count: 3,
-    name: "Desk Shrine — three cards",
-    blurb: "Any three printed cards from the wall.",
-  },
-  shrine: {
-    id: "shrine",
-    amount: 21600,
-    count: 24,
-    name: "Desk Shrine — the whole shrine",
-    blurb: "All 24 printed cards, wrapped.",
-  },
+  single: { id: "single", amount: 1400, count: 1 },
+  trio: { id: "trio", amount: 3600, count: 3 },
+  shrine: { id: "shrine", amount: 21600, count: 24 },
 };
 
-// The per-card note is derived, never typed twice: $12 a card for the trio,
-// $9 a card for the full set.
+// Everything a buyer reads about a deal is derived from its count, so the
+// Stripe line item, the price note and the shop page cannot drift apart.
 function dealNote(deal) {
   if (deal.count <= 1) return "each";
   return `$${Math.round(deal.amount / deal.count / 100)} a card`;
+}
+
+function dealProductName(deal) {
+  return deal.count === 1
+    ? "Desk Shrine — one card"
+    : `Desk Shrine — ${deal.count} cards`;
+}
+
+function dealBlurb(deal) {
+  return deal.count === 1
+    ? "Any printed card from the wall."
+    : `Any ${deal.count} printed cards from the wall.`;
 }
 
 const CANONICAL_ORIGIN = "https://desk-shrine-q1ngy6.freebuff.site";
 const PLATFORM_HOST = /^([a-z0-9-]+\.)*freebuff\.site$/i;
 const LOCAL_HOST = /^(localhost|127\.0\.0\.1)(:\d+)?$/i;
 
-// Images and fonts can live in the browser cache for a day. HTML, CSS and JS
-// are unversioned in this template, so they must revalidate — someone editing
-// js/data.js should never see week-old files.
-const ASSET_CACHE = /^\/assets\//;
+// Only the binaries under assets/ are safe to keep for a day. Stylesheets,
+// scripts and HTML are unversioned in this template, so they must revalidate —
+// otherwise a font or palette change sits behind a stale stylesheet and the
+// site looks untouched to everyone who has been here before.
+const IMMUTABLE_ASSET = /\.(woff2?|ttf|otf|jpe?g|png|webp|avif|gif|svg|ico)$/i;
 const HAS_EXTENSION = /\.[a-z0-9]{2,8}$/i;
+
+const isImmutableAsset = (pathname) =>
+  pathname.startsWith("/assets/") && IMMUTABLE_ASSET.test(pathname);
 
 function json(body, status = 200, headers = {}) {
   return new Response(JSON.stringify(body), {
@@ -115,8 +113,8 @@ async function startCheckout(request, env) {
   params.set("line_items[0][quantity]", String(quantity));
   params.set("line_items[0][price_data][currency]", "usd");
   params.set("line_items[0][price_data][unit_amount]", String(deal.amount));
-  params.set("line_items[0][price_data][product_data][name]", deal.name);
-  params.set("line_items[0][price_data][product_data][description]", deal.blurb);
+  params.set("line_items[0][price_data][product_data][name]", dealProductName(deal));
+  params.set("line_items[0][price_data][product_data][description]", dealBlurb(deal));
   params.set("line_items[0][adjustable_quantity][enabled]", "true");
   params.set("line_items[0][adjustable_quantity][minimum]", "1");
   params.set("line_items[0][adjustable_quantity][maximum]", String(MAX_QTY));
@@ -204,7 +202,7 @@ export default {
       "Cache-Control",
       status === 404
         ? "no-store"
-        : ASSET_CACHE.test(url.pathname)
+        : isImmutableAsset(url.pathname)
           ? "public, max-age=86400"
           : "public, max-age=0, must-revalidate"
     );

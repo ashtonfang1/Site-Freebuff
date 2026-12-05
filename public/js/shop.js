@@ -30,38 +30,30 @@
   else if (returned === "cancelled") say("Checkout cancelled. Nothing was charged.", "error");
 
   const views = Array.from(document.querySelectorAll("[data-deal]")).map((el) => {
-    const unit = el.dataset.unit || "item";
-    const plural = el.dataset.unitPlural || `${unit}s`;
     const priceOut = el.querySelector("[data-price-out]");
     const noteOut = el.querySelector("[data-note-out]");
     const qtyOut = el.querySelector("[data-qty]");
-    const totalOut = el.querySelector("[data-total]");
     const buy = el.querySelector("[data-buy]");
+    const buyLabel = el.querySelector("[data-buy-label]");
     const steps = Array.from(el.querySelectorAll("[data-step]"));
 
-    const view = { el, price: Number(el.dataset.price) || 0, qty: 1, priceOut, noteOut, paint: null };
+    const state = { price: Number(el.dataset.price) || 0, qty: 1 };
 
     const paint = () => {
-      const total = view.price * view.qty;
-      if (qtyOut) qtyOut.textContent = String(view.qty);
-      if (totalOut) totalOut.textContent = money(total);
+      const total = state.price * state.qty;
+      if (qtyOut) qtyOut.textContent = String(state.qty);
+      // The button's only text is its price, so its accessible name is
+      // exactly what is on screen; the deal name rides along as a description.
+      if (buyLabel) buyLabel.textContent = `Buy ${money(total)}`;
       steps.forEach((btn) => {
         const step = Number(btn.dataset.step);
-        btn.disabled = step < 0 ? view.qty <= 1 : view.qty >= MAX_QTY;
+        btn.disabled = step < 0 ? state.qty <= 1 : state.qty >= MAX_QTY;
       });
-      // Keep the visible label ("Buy $14") inside the accessible name, so
-      // voice control can still say what it sees (WCAG 2.5.3).
-      buy?.setAttribute(
-        "aria-label",
-        `Buy ${money(total)} — ${view.qty} ${view.qty === 1 ? unit : plural}`
-      );
     };
-
-    view.paint = paint;
 
     steps.forEach((btn) => {
       btn.addEventListener("click", () => {
-        view.qty = Math.min(MAX_QTY, Math.max(1, view.qty + Number(btn.dataset.step)));
+        state.qty = Math.min(MAX_QTY, Math.max(1, state.qty + Number(btn.dataset.step)));
         paint();
       });
     });
@@ -74,7 +66,7 @@
         const response = await fetch("/api/checkout", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ deal: el.dataset.deal, quantity: view.qty }),
+          body: JSON.stringify({ deal: el.dataset.deal, quantity: state.qty }),
         });
 
         let data = {};
@@ -99,7 +91,16 @@
     });
 
     paint();
-    return view;
+
+    return {
+      el,
+      setPrice(amount, note) {
+        state.price = amount;
+        if (priceOut) priceOut.textContent = money(amount);
+        if (noteOut && note) noteOut.textContent = note;
+        paint();
+      },
+    };
   });
 
   // The Worker owns the prices. If this fails (a plain static server, an
@@ -112,11 +113,7 @@
 
       for (const deal of data.deals || []) {
         const view = views.find((candidate) => candidate.el.dataset.deal === deal.id);
-        if (!view || !Number.isFinite(deal.amount)) continue;
-        view.price = deal.amount;
-        if (view.priceOut) view.priceOut.textContent = money(deal.amount);
-        if (view.noteOut && deal.note) view.noteOut.textContent = deal.note;
-        view.paint();
+        if (view && Number.isFinite(deal.amount)) view.setPrice(deal.amount, deal.note);
       }
     } catch {
       /* the printed numbers stand */

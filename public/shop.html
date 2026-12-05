@@ -10,17 +10,17 @@
 <meta property="og:title" content="Shop — Desk Shrine">
 <meta property="og:description" content="Printed cards from the wall. One payment, any quantity.">
 <meta property="og:url" content="https://desk-shrine-q1ngy6.freebuff.site/shop">
-<meta property="og:image" content="https://desk-shrine-q1ngy6.freebuff.site/assets/og-wall.jpg">
+<meta property="og:image" content="https://desk-shrine-q1ngy6.freebuff.site/assets/og-wall.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Shop — Desk Shrine">
 <meta name="twitter:description" content="Printed cards from the wall. One payment, any quantity.">
-<meta name="twitter:image" content="https://desk-shrine-q1ngy6.freebuff.site/assets/og-wall.jpg">
+<meta name="twitter:image" content="https://desk-shrine-q1ngy6.freebuff.site/assets/og-wall.jpg?v=2">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/newsreader-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/newsreader-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=2">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/shop.css">
 <script src="js/shop.js" defer></script>
@@ -45,7 +45,7 @@
 
   <div class="deals" id="deals">
 
-    <article class="deal" data-deal="single" data-price="1400" data-unit="card" data-unit-plural="cards">
+    <article class="deal" data-deal="single" data-price="1400">
       <div class="deal__head">
         <span class="deal__no">01</span>
         <span class="deal__tag">Single</span>
@@ -53,7 +53,7 @@
       <div class="deal__art" aria-hidden="true">
         <img src="assets/cards/03-bell.jpg" alt="" style="--x:0;--r:-2;--z:3">
       </div>
-      <h2 class="deal__name">One card</h2>
+      <h2 class="deal__name" id="deal-name-single">One card</h2>
       <p class="deal__copy">Any card from the wall.</p>
       <p class="deal__price"><span data-price-out>$14</span> <i data-note-out>each</i></p>
       <div class="deal__buy">
@@ -62,11 +62,11 @@
           <output class="stepper__n" data-qty aria-live="polite">1</output>
           <button class="stepper__btn" type="button" data-step="1" aria-label="One more card">+</button>
         </div>
-        <button class="deal__btn" type="button" data-buy>Buy <span data-total>$14</span></button>
+        <button class="deal__btn" type="button" data-buy aria-describedby="deal-name-single"><span data-buy-label>Buy $14</span></button>
       </div>
     </article>
 
-    <article class="deal" data-deal="trio" data-price="3600" data-unit="trio" data-unit-plural="trios">
+    <article class="deal" data-deal="trio" data-price="3600">
       <div class="deal__head">
         <span class="deal__no">02</span>
         <span class="deal__tag">Trio</span>
@@ -76,7 +76,7 @@
         <img src="assets/cards/09-oracle.jpg" alt="" style="--x:0;--r:0;--z:3">
         <img src="assets/cards/24-pearl.jpg" alt="" style="--x:44;--r:7;--z:2">
       </div>
-      <h2 class="deal__name">Three cards</h2>
+      <h2 class="deal__name" id="deal-name-trio">Three cards</h2>
       <p class="deal__copy">Any three, one set or a spread.</p>
       <p class="deal__price"><span data-price-out>$36</span> <i data-note-out>$12 a card</i></p>
       <div class="deal__buy">
@@ -85,11 +85,11 @@
           <output class="stepper__n" data-qty aria-live="polite">1</output>
           <button class="stepper__btn" type="button" data-step="1" aria-label="One more trio">+</button>
         </div>
-        <button class="deal__btn" type="button" data-buy>Buy <span data-total>$36</span></button>
+        <button class="deal__btn" type="button" data-buy aria-describedby="deal-name-trio"><span data-buy-label>Buy $36</span></button>
       </div>
     </article>
 
-    <article class="deal deal--pick" data-deal="shrine" data-price="21600" data-unit="set" data-unit-plural="sets">
+    <article class="deal deal--pick" data-deal="shrine" data-price="21600">
       <div class="deal__head">
         <span class="deal__no">03</span>
         <span class="deal__tag">Best value</span>
@@ -101,7 +101,7 @@
         <img src="assets/cards/21-glass-eel.jpg" alt="" style="--x:44;--r:6;--z:4">
         <img src="assets/cards/24-pearl.jpg" alt="" style="--x:88;--r:12;--z:2">
       </div>
-      <h2 class="deal__name">The whole shrine</h2>
+      <h2 class="deal__name" id="deal-name-shrine">The whole shrine</h2>
       <p class="deal__copy">Every card in the deck, wrapped.</p>
       <p class="deal__price"><span data-price-out>$216</span> <i data-note-out>$9 a card</i></p>
       <div class="deal__buy">
@@ -110,7 +110,7 @@
           <output class="stepper__n" data-qty aria-live="polite">1</output>
           <button class="stepper__btn" type="button" data-step="1" aria-label="One more set">+</button>
         </div>
-        <button class="deal__btn" type="button" data-buy>Buy <span data-total>$216</span></button>
+        <button class="deal__btn" type="button" data-buy aria-describedby="deal-name-shrine"><span data-buy-label>Buy $216</span></button>
       </div>
     </article>
 

@@ -183,19 +183,16 @@
   border-radius: 999px;
   background: var(--brass);
   color: #1a1209;
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   white-space: nowrap;
   transition: background 0.2s, opacity 0.2s;
 }
 .deal__btn:hover:not(:disabled) { background: #e6bf80; }
 .deal__btn:disabled { opacity: 0.55; cursor: progress; }
-.deal__btn span {
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.06em;
-}
+.deal__btn span { font-variant-numeric: tabular-nums; }
 
 /* -------------------------------------------------------------- the fine print */
 .shop__status {
